@@ -24,11 +24,15 @@ if not SECRET_KEY:
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '10.173.64.254']
+
 render_host = os.getenv('RENDER_EXTERNAL_HOSTNAME')
 
 if render_host:
     ALLOWED_HOSTS.append(render_host)
 
+# HTTPS settings
+# Local development: HTTP
+# Render production: HTTPS
 SECURE_SSL_REDIRECT = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_SECURE = not DEBUG
