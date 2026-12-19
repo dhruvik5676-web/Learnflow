@@ -28,6 +28,43 @@
         <!-- Course Curriculum -->
         <div class="col-lg-8">
 
+            <!-- Resume Learning Card -->
+            {% if last_lesson %}
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                        <div>
+                            <span class="badge bg-primary mb-2">
+                                Continue Learning
+                            </span>
+
+                            <h5 class="mb-1">
+                                {{ last_lesson.title }}
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Resume from your last viewed lesson.
+                            </p>
+                        </div>
+
+                        <a href="{% url 'lesson_detail' course.slug last_lesson.id %}"
+                           class="btn btn-primary">
+
+                            <i class="bi bi-play-circle me-1"></i>
+                            Resume Learning
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {% endif %}
+
             <!-- Progress Card -->
             <div class="card shadow-sm border-0 mb-4">
 
@@ -76,7 +113,7 @@
 
                     {% for lesson in lessons %}
 
-                        <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-3 flex-wrap gap-3">
 
                             <div>
 
@@ -100,6 +137,14 @@
 
                                         <span class="badge bg-secondary">
                                             Not Completed
+                                        </span>
+
+                                    {% endif %}
+
+                                    {% if last_lesson and lesson.id == last_lesson.id %}
+
+                                        <span class="badge bg-primary">
+                                            Last Viewed
                                         </span>
 
                                     {% endif %}

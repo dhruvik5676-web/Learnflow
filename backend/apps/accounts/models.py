@@ -63,6 +63,9 @@ class LessonProgress(models.Model):
     is_completed = models.BooleanField(default=False)
     completed_at = models.DateTimeField(null=True, blank=True)
 
+    # Automatically updates whenever this record is saved
+    last_viewed_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -73,7 +76,6 @@ class LessonProgress(models.Model):
 
     def __str__(self):
         return f'{self.student.username} - {self.lesson.title}'
-
 
 
 class Wishlist(models.Model):
